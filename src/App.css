@@ -1,0 +1,117 @@
+/* ──────────────────────────────────────────────────────────────
+   Anchorium — Compact Square Skin v1
+   Forces square corners, 1px seams, and tight layout.
+   ────────────────────────────────────────────────────────────── */
+
+:root{
+  /* Abyss Dark / Bone Contrast */
+  --bg-abyss:#0B0C0E;     /* app background */
+  --panel:#121418;        /* panel surface */
+  --seam:#1C2026;         /* seams / dividers (subtle) */
+  --ink:#E6E6E3;          /* main text (bone white) */
+  --muted:#A9AFB8;        /* dim text */
+  --accent:#38A0FF;       /* selection glow */
+  --radius:2px;           /* global corner */
+  --pad:8px;              /* compact padding */
+  --row:36px;             /* table row height */
+}
+
+* { box-sizing: border-box; }
+
+/* App canvas */
+html, body, #app { height: 100%; }
+body{
+  margin:0;
+  background:var(--bg-abyss);
+  color:var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+/* Kill random gaps everywhere; rely on seams */
+[class*="grid"], [class*="panes"], [class*="workspace"], [class*="content"]{
+  gap: 0 !important;
+}
+
+/* Panels / rails / toolbars / tabs — square & crisp */
+[class*="panel"], [class*="pane"], [class*="dock"], [class*="rail"],
+[class*="toolbar"], [class*="header"], [class*="tab"], [class*="card"],
+aside, header, nav {
+  background: var(--panel) !important;
+  border: 1px solid var(--seam) !important;
+  border-radius: var(--radius) !important;
+}
+
+/* Inputs & buttons */
+button, .btn, input, select, textarea{
+  background: #12161B;
+  color: var(--ink);
+  border: 1px solid var(--seam);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  outline: none;
+}
+button:hover, .btn:hover, input:focus, select:focus, textarea:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Tabs (I / II / III, Files/Web) look tighter */
+[class*="tab"], .tab {
+  padding: 6px 12px;
+  background: #151922;
+  border: 1px solid var(--seam);
+}
+.tab[aria-selected="true"], .tab.active{
+  background: #12161B;
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Generic labels look subtler */
+.muted, [data-muted="true"]{ color: var(--muted); }
+
+/* Tables (folder lists) */
+table { width: 100%; border-collapse: collapse; }
+th, td{
+  padding: 6px 10px;
+  height: var(--row);
+  border-bottom: 1px solid var(--seam);
+  text-align: left;
+}
+thead th{
+  font-weight: 600;
+  color: var(--muted);
+  background: #141821;
+}
+
+/* Breadcrumbs & URL bars flush */
+.breadcrumbs, .omnibox, .urlbar{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding: var(--pad);
+  border-bottom:1px solid var(--seam);
+}
+
+/* Preview area narrower by default; still square */
+.right, .context, [data-pane="right"]{
+  min-width: 240px;
+  max-width: 280px;
+}
+
+/* Left rail fixed width so tabs don’t jitter */
+.left, .rail, [data-pane="left"]{
+  width: 260px;
+  min-width: 240px;
+  max-width: 300px;
+}
+
+/* Links */
+a{ color: var(--ink); text-decoration: none; }
+a:hover{ color: var(--accent); }
+
+/* Utility seams when you need them */
+.seam-x{ border-left:1px solid var(--seam); }
+.seam-y{ border-top:1px solid var(--seam); }

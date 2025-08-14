@@ -1,0 +1,127 @@
+/* ===== tokens ===== */
+:root{
+  --bg-0:#0f1114;        /* canvas */
+  --bg-1:#14171b;        /* panels */
+  --bg-2:#181c21;        /* headers */
+  --ink-1:#e6ecf1;       /* main text */
+  --ink-2:#9fb4c6;       /* dim text */
+  --hl-1:#7fd1ff;        /* accent */
+  --stroke-1:#232831;    /* borders */
+
+  --left-w:240px;        /* left rail width */
+  --right-w:360px;       /* preview width (open) */
+  --gap:12px;
+
+  --radius:4px;          /* square-ish */
+  --row-h:36px;          /* compact rows */
+  --btn-h:32px;          /* compact buttons */
+  --pad:10px;            /* panel padding */
+}
+
+/* ===== base ===== */
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:var(--bg-0);
+  color:var(--ink-1);
+  font:14px/1.35 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* anti-blur text rendering */
+*{ text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; }
+
+/* ===== shared UI surface ===== */
+.panel{
+  background:var(--bg-1);
+  border:1px solid var(--stroke-1);
+  border-radius:var(--radius);
+}
+
+.header{
+  background:var(--bg-2);
+  border-bottom:1px solid var(--stroke-1);
+  padding:8px 10px;
+}
+
+/* ===== compact lists/tables ===== */
+.table .row{
+  display:grid;
+  align-items:center;
+  min-height:var(--row-h);
+  border-bottom:1px solid var(--stroke-1);
+}
+.table .row:last-child{ border-bottom:none; }
+
+/* ===== compact buttons / pills ===== */
+.btn{
+  display:inline-grid; place-items:center;
+  height:var(--btn-h);
+  padding:0 10px;
+  border:1px solid var(--stroke-1);
+  border-radius:var(--radius);
+  background:var(--bg-2);
+  color:var(--ink-1);
+}
+.btn:hover{ border-color:#2a303a }
+
+/* ===== grid skeleton ===== */
+.app{
+  height:100%;
+  display:grid;
+  grid-template-rows: auto 1fr; /* crown, body */
+}
+
+/* “Crown” stays tight; kills the old big gap */
+.crown{
+  padding:8px 12px;
+  border-bottom:1px solid var(--stroke-1);
+  background:var(--bg-0);
+}
+
+/* body: left | center | right (preview) */
+.body{
+  display:grid;
+  grid-template-columns: var(--left-w) 1fr var(--right-w);
+  gap:var(--gap);
+  padding:var(--gap);
+  overflow:hidden;
+}
+
+/* left rail fixed */
+.left{ min-width:var(--left-w); }
+
+/* preview pane container */
+.right{ min-width:0; }
+
+/* when preview is closed, remove it AND the gap */
+.body.preview-closed{
+  grid-template-columns: var(--left-w) 1fr 0px;
+  gap:var(--gap);
+}
+.body.preview-closed .right{
+  width:0; padding:0; border:none; overflow:hidden;
+}
+
+/* right-side skinny tool rail (icons) */
+.dock{
+  width:36px;
+  border-left:1px solid var(--stroke-1);
+  background:var(--bg-2);
+}
+
+/* preview content panel */
+.preview{
+  border-left:1px solid var(--stroke-1);
+  background:var(--bg-1);
+  height:100%;
+}
+
+/* breadcrumbs + url bar strip keeps square look */
+.breadcrumbs,.urlbar{
+  height:var(--btn-h);
+  display:grid; align-items:center;
+  background:var(--bg-2);
+  border:1px solid var(--stroke-1);
+  border-radius:var(--radius);
+  padding:0 10px;
+}
